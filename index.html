@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBERLAB | Security Academy</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d16;color:#e8eef8;font-family:Arial,sans-serif}
+:root{--green:#25e6a0;--panel:#111c2c;--muted:#8da0b8}
+header{height:65px;background:#0c1421;border-bottom:1px solid #233248;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:5}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px;color:var(--green)}
+.online{color:var(--green);font-size:12px}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+aside{width:235px;background:#0c1421;padding:22px 13px;border-right:1px solid #233248;flex-shrink:0}
+.navlabel{font-size:10px;color:#63758e;letter-spacing:2px;margin:20px 12px 8px}
+nav button{display:block;width:100%;text-align:left;border:0;background:transparent;color:#9cacc0;padding:12px;border-radius:8px;cursor:pointer;font-size:14px;margin:3px 0}
+nav button:hover,nav button.active{background:#19302f;color:var(--green)}
+main{flex:1;padding:30px;max-width:1300px;margin:auto;width:100%}
+.page{display:none}.page.active{display:block}
+h1{font-size:32px;margin:0 0 10px}
+h2{font-size:21px;margin-top:0}
+h3{font-size:16px}
+p{line-height:1.65;color:#aebdd0}
+.eyebrow{font-size:11px;color:var(--green);letter-spacing:2px;margin-bottom:13px}
+.hero{background:linear-gradient(120deg,#122c31,#14223b 65%,#152d35);border:1px solid #28544c;border-radius:15px;padding:42px;margin-bottom:25px}
+.hero h1{font-size:clamp(30px,5vw,52px);max-width:650px}
+.hero p{max-width:600px}
+.btn{background:var(--green);color:#07130f;border:0;border-radius:7px;padding:12px 18px;font-weight:bold;cursor:pointer;margin:5px 5px 5px 0}
+.btn:hover{filter:brightness(1.12)}
+.btn.secondary{background:#24344a;color:#dce8f6}
+.btn.danger{background:#a83d4a;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin:18px 0}
+.card{background:var(--panel);border:1px solid #26374d;border-radius:12px;padding:21px}
+.card p{font-size:14px}
+.icon{font-size:27px;margin-bottom:10px}
+.small{font-size:12px;color:var(--muted)}
+.stat{font-size:29px;font-weight:bold;color:var(--green);margin:10px 0}
+input,textarea,select{width:100%;background:#091321;color:white;border:1px solid #34475e;padding:13px;border-radius:7px;margin:9px 0;font:inherit}
+textarea{min-height:110px;resize:vertical}
+label{font-size:13px;color:#c4d0df}
+.progress{height:9px;background:#26354a;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:var(--green);width:0%;transition:.3s}
+.result{padding:15px;background:#0a1725;border:1px solid #30445b;border-radius:9px;margin:12px 0;line-height:1.6}
+.option{display:block;background:#18283c;border:1px solid #34465b;border-radius:8px;padding:13px;margin:9px 0;cursor:pointer}
+.option:hover{border-color:var(--green)}
+.option input{width:auto;margin-right:9px}
+.lesson{border-left:3px solid var(--green);padding:5px 15px;margin:18px 0}
+footer{text-align:center;color:#63758e;padding:30px;font-size:12px}
+.hidden{display:none!important}
+@media(max-width:700px){
+ .layout{display:block}
+ aside{width:100%;padding:8px;position:static}
+ nav{display:flex;overflow-x:auto}
+ nav button{white-space:nowrap;width:auto}
+ .navlabel{display:none}
+ main{padding:17px}
+ .hero{padding:25px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">CYBERLAB<span style="color:white">_</span></div>
+ <div class="online">● SYSTEM ONLINE</div>
+</header>
+
+<div class="layout">
+<aside>
+ <div class="navlabel">MAIN MENU</div>
+ <nav>
+  <button class="active" data-page="dashboard">⌂ Dashboard</button>
+  <button data-page="academy">▣ Cyber Academy</button>
+  <div class="navlabel">SECURITY TOOLS</div>
+  <button data-page="password">🔐 Password Lab</button>
+  <button data-page="phishing">✉️ Phishing Detector</button>
+  <button data-page="network">◎ Networking</button>
+  <button data-page="website">🛡 Website Checker</button>
+  <div class="navlabel">YOUR TRAINING</div>
+  <button data-page="quiz">⚡ Cyber Quiz</button>
+  <button data-page="progress">★ Progress</button>
+ </nav>
+</aside>
+
+<main>
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+ <div class="hero">
+  <div class="eyebrow">WELCOME TO YOUR SECURITY CENTRE</div>
+  <h1>MASTER THE DIGITAL WORLD.</h1>
+  <p>Learn cybersecurity, explore digital security and develop your skills.</p>
+  <button class="btn" data-go="academy">START LEARNING →</button>
+ </div>
+
+ <div class="grid">
+  <div class="card"><div class="icon">🔐</div><h3>Password Lab</h3><p>Analyse fictional passwords and learn how to improve them.</p><button class="btn secondary" data-go="password">Open tool</button></div>
+  <div class="card"><div class="icon">✉️</div><h3>Phishing Detector</h3><p>Learn to recognise suspicious messages.</p><button class="btn secondary" data-go="phishing">Open tool</button></div>
+  <div class="card"><div class="icon">🌐</div><h3>Networking</h3><p>Learn about IP addresses and internet connections.</p><button class="btn secondary" data-go="network">Open tool</button></div>
+  <div class="card"><div class="icon">🧠</div><h3>Cyber Quiz</h3><p>Test your knowledge and earn points.</p><button class="btn secondary" data-go="quiz">Start quiz</button></div>
+ </div>
+
+ <div class="card">
+  <h2>YOUR LEARNING JOURNEY</h2>
+  <div class="grid">
+   <div><div class="small">QUIZ POINTS EARNED</div><div class="stat" id="dashPoints">0</div></div>
+   <div><div class="small">LESSONS COMPLETED</div><div class="stat" id="dashLessons">0</div></div>
+   <div><div class="small">BEST QUIZ SCORE</div><div class="stat" id="dashBest">0%</div></div>
+  </div>
+  <div class="progress"><div id="dashBar"></div></div>
+  <p id="dashMessage">Complete your first lesson to get started.</p>
+ </div>
+</section>
+
+<!-- ACADEMY -->
+<section class="page" id="academy">
+ <div class="eyebrow">01 / LEARNING CENTRE</div>
+ <h1>Cyber Academy</h1>
+ <p>Choose a subject and start learning.</p>
+ <div class="grid">
+  <div class="card"><div class="icon">🛡️</div><h3>01. Cybersecurity Basics</h3><p>Understand malware, phishing, data breaches and digital defence.</p><button class="btn" data-go="basics">Open course →</button></div>
+  <div class="card"><div class="icon">🌐</div><h3>02. Networking</h3><p>Discover IP addresses, DNS, routers and servers.</p><button class="btn" data-go="network">Open course →</button></div>
+  <div class="card"><div class="icon">🐍</div><h3>03. Python Coding</h3><p>Start programming and understand how software works.</p><button class="btn" data-go="python">Open course →</button></div>
+  <div class="card"><div class="icon">🔐</div><h3>04. Password Security</h3><p>Understand passwords and account protection.</p><button class="btn" data-go="password">Open course →</button></div>
+ </div>
+</section>
+
+<!-- BASICS -->
+<section class="page" id="basics">
+ <div class="eyebrow">ACADEMY / MODULE 01</div>
+ <h1>Cybersecurity Basics</h1>
+ <div class="card">
+  <div class="lesson"><h3>What is cybersecurity?</h3><p>Cybersecurity is the practice of protecting computers, networks, applications and information from digital threats.</p></div>
+  <div class="lesson"><h3>What is malware?</h3><p>Malware is software designed to harm devices, steal information or disrupt systems.</p></div>
+  <div class="lesson"><h3>What is phishing?</h3><p>Phishing is when criminals use fake emails, messages or websites to trick people into sharing information.</p></div>
+  <div class="lesson"><h3>What is two-factor authentication?</h3><p>Two-factor authentication adds another verification step when signing into an account.</p></div>
+  <div class="lesson"><h3>How to stay protected</h3><p>Keep software updated, use unique passwords, enable two-factor authentication and be careful with unexpected links.</p></div>
+  <button class="btn" data-complete="basics">✓ Mark lesson complete</button>
+  <button class="btn secondary" data-go="academy">← Academy</button>
+ </div>
+</section>
+
+<!-- PASSWORD LAB -->
+<section class="page" id="password">
+ <div class="eyebrow">SECURITY TOOL / 01</div>
+ <h1>🔐 Password Lab</h1>
+ <p>Test a fictional password and receive a live educational security assessment. Never enter a real password.</p>
+ <div class="card">
+  <label for="passInput">Enter your test password</label>
+  <input id="passInput" type="password" placeholder="Try a fictional password..." autocomplete="off">
+  <button class="btn secondary" id="showPass">Show / Hide</button>
+  <h3>Estimated security score</h3>
+  <div class="stat" id="passScore">0%</div>
+  <div class="progress"><div id="passBar"></div></div>
+  <div class="result" id="passStatus">Waiting for input...</div>
+  <h3>Security checklist</h3>
+  <div id="passChecklist" class="result">Enter a test password to see your checklist.</div>
+  <h3>How to improve it</h3>
+  <div id="passTips" class="result">Your recommendations will appear here.</div>
+  <p class="small">This is a basic educational estimate. It does not check password breaches or predict how long a password would resist an attack. All analysis happens locally in this page.</p>
+ </div>
+</section>
+
+<!-- PHISHING -->
+<section class="page" id="phishing">
+ <div class="eyebrow">SECURITY TOOL / 02</div>
+ <h1>✉️ Phishing Detector</h1>
+ <p>Paste a fictional or anonymised message to learn about possible phishing warning signs.</p>
+ <div class="card">
+  <label for="messageInput">Message analyser</label>
+  <textarea id="messageInput" placeholder="Paste a sample message here..."></textarea>
+  <button class="btn" id="analyseMessage">Analyse message</button>
+  <div id="phishResult" class="result">Your analysis will appear here.</div>
+  <button class="btn secondary" id="sampleMessage">Load example message</button>
+  <p class="small">This is an educational warning-sign checker, not a reliable spam filter. Never paste private messages or personal information.</p>
+ </div>
+</section>
+
+<!-- NETWORKING -->
+<section class="page" id="network">
+ <div class="eyebrow">ACADEMY / MODULE 02</div>
+ <h1>◎ Networking School</h1>
+ <p>Learn the basics of internet networking.</p>
+ <div class="grid">
+  <div class="card"><h3>What is an IP address?</h3><p>An IP address identifies a device or network interface so information can be routed across networks.</p><div class="result">Example IPv4 address: <strong>192.168.1.10</strong><br>This is an example private network address, not a real person's location.</div></div>
+  <div class="card"><h3>Router</h3><p>Connects networks and directs data between them.</p></div>
+  <div class="card"><h3>DNS</h3><p>Translates domain names into IP addresses.</p></div>
+  <div class="card"><h3>Server</h3><p>A computer or service that provides information or resources to other devices.</p></div>
+  <div class="card"><h3>Firewall</h3><p>Controls network traffic according to security rules.</p></div>
+ </div>
+ <div class="card">
+  <h3>Test your knowledge</h3>
+  <p>What does DNS do?</p>
+  <label class="option"><input type="radio" name="dns" value="wrong"> Protects the screen</label>
+  <label class="option"><input type="radio" name="dns" value="right"> Translates domain names</label>
+  <label class="option"><input type="radio" name="dns" value="wrong"> Charges the router</label>
+  <button class="btn" id="dnsCheck">Check answer</button>
+  <div id="dnsResult" class="result">Choose an answer.</div>
+  <button class="btn secondary" data-complete="network">Mark lesson complete</button>
+ </div>
+</section>
+
+<!-- PYTHON -->
+<section class="page" id="python">
+ <div class="eyebrow">ACADEMY / MODULE 03</div>
+ <h1>🐍 Python Coding</h1>
+ <p>Learn the basics of one of the most popular programming languages.</p>
+ <div class="card">
+  <h3>Your first Python programme</h3>
+  <div class="result"><code>print("Hello CYBERLAB!")</code></div>
+  <p>This displays a message on the screen.</p>
+  <h3>Variables</h3>
+  <div class="result"><code>name = "Cyber Student"<br>print("Welcome", name)</code></div>
+  <p>A variable stores information that your programme can use.</p>
+  <h3>Conditions</h3>
+  <div class="result"><code>score = 80<br>if score >= 50:<br>&nbsp;&nbsp;print("Pass")<br>else:<br>&nbsp;&nbsp;print("Try again")</code></div>
+  <p>Conditions let a programme make decisions.</p>
+  <h3>Try a mini exercise</h3>
+  <p>What does <code>print("Hello")</code> do?</p>
+  <label class="option"><input type="radio" name="pythonq" value="wrong"> Deletes a file</label>
+  <label class="option"><input type="radio" name="pythonq" value="right"> Displays Hello</label>
+  <label class="option"><input type="radio" name="pythonq" value="wrong"> Turns off a computer</label>
+  <button class="btn" id="pythonCheck">Check answer</button>
+  <div class="result" id="pythonResult">Choose an answer.</div>
+  <button class="btn secondary" data-complete="python">Mark lesson complete</button>
+ </div>
+</section>
+
+<!-- WEBSITE CHECKER -->
+<section class="page" id="website">
+ <div class="eyebrow">SECURITY TOOL / 04</div>
+ <h1>🛡 Website Security Checklist</h1>
+ <p>Learn what to look for when assessing a website you own or are authorised to review.</p>
+ <div class="card">
+  <h3>Website security checklist</h3>
+  <p>Tick each item when you understand or have verified it.</p>
+  <div id="websiteItems"></div>
+  <h2 id="websitePercent" class="stat">0%</h2>
+  <div class="progress"><div id="websiteBar"></div></div>
+  <p>Your learning checklist progress.</p>
+ </div>
+</section>
+
+<!-- QUIZ -->
+<section class="page" id="quiz">
+ <div class="eyebrow">TRAINING / KNOWLEDGE TEST</div>
+ <h1>🧠 Cyber Quiz</h1>
+ <p>Answer these questions and see how much you've learned.</p>
+ <div class="card" id="quizArea">
+  <div id="questions"></div>
+  <button class="btn" id="submitQuiz">SUBMIT ANSWERS</button>
+ </div>
+ <div class="card hidden" id="quizResult">
+  <h2>Quiz results</h2>
+  <div class="stat" id="quizScore">0%</div>
+  <p id="quizFeedback"></p>
+  <button class="btn" id="retryQuiz">Try again</button>
+ </div>
+</section>
+
+<!-- PROGRESS -->
+<section class="page" id="progress">
+ <div class="eyebrow">YOUR TRAINING RECORD</div>
+ <h1>★ Your Progress</h1>
+ <div class="grid">
+  <div class="card"><div class="small">QUIZ POINTS</div><div class="stat" id="points">0</div></div>
+  <div class="card"><div class="small">LESSONS COMPLETED</div><div class="stat" id="completed">0</div></div>
+  <div class="card"><div class="small">BEST SCORE</div><div class="stat" id="best">0%</div></div>
+ </div>
+ <div class="card">
+  <h2>Your learning journey</h2>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div id="lessonList"></div>
+  <h3>Your next mission</h3>
+  <p>Complete the Cyber Quiz and explore the learning modules.</p>
+  <button class="btn" data-go="quiz">Take the quiz →</button>
+  <button class="btn secondary" id="resetProgress">Reset progress</button>
+ </div>
+</section>
+
+<footer>CYBERLAB_ | LEARN. PROTECT. EXPLORE.<br>Educational cybersecurity project. Use security tools responsibly.</footer>
+</main>
+</div>
+
+<script>
+// CYBERLAB: all features run inside this single page.
+
+const pages = document.querySelectorAll('.page');
+const navButtons = document.querySelectorAll('nav button[data-page]');
+
+function go(id){
+ pages.forEach(p=>p.classList.toggle('active',p.id===id));
+ navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+ updateProgress();
+}
+
+document.addEventListener('click',e=>{
+ const goButton=e.target.closest('[data-go]');
+ if(goButton) go(goButton.dataset.go);
+ const nav=e.target.closest('[data-page]');
+ if(nav) go(nav.dataset.page);
+});
+
+let data={points:0,best:0,lessons:[]};
+
+try{
+ const saved=JSON.parse(localStorage.getItem('cyberlabProgress'));
+ if(saved && typeof saved==='object') data={...data,...saved};
+}catch(e){}
+
+function save(){
+ try{localStorage.setItem('cyberlabProgress',JSON.stringify(data));}
+ catch(e){}
+ updateProgress();
+}
+
+function completeLesson(name){
+ if(!data.lessons.includes(name)){
+  data.lessons.push(name);
+  save();
+  alert('Lesson completed! Great work.');
+ }else alert('You have already completed this lesson.');
+}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-complete]');
+ if(b) completeLesson(b.dataset.complete);
+});
+
+function updateProgress(){
+ const count=data.lessons.length;
+ const percent=Math.round(count/4*100);
+ document.getElementById('dashPoints').textContent=data.points;
+ document.getElementById('dashLessons').textContent=count;
+ document.getElementById('dashBest').textContent=data.best+'%';
+ document.getElementById('dashBar').style.width=percent+'%';
+ document.getElementById('points').textContent=data.points;
+ document.getElementById('completed').textContent=count;
+ document.getElementById('best').textContent=data.best+'%';
+ document.getElementById('progressBar').style.width=percent+'%';
+ document.getElementById('dashMessage').textContent=count===0?'Complete your first lesson to get started.': 'Great work! Keep exploring the academy.';
+ const names={basics:'Cybersecurity Basics',network:'Networking',python:'Python Coding',password:'Password Security'};
+ document.getElementById('lessonList').innerHTML=Object.entries(names).map(([key,name])=>
+ `<div class="result">${data.lessons.includes(key)?'✅':'○'} ${name}</div>`).join('');
+}
+updateProgress();
+
+// PASSWORD LAB
+const passInput=document.getElementById('passInput');
+document.getElementById('showPass').onclick=()=>{
+ passInput.type=passInput.type==='password'?'text':'password';
+};
+
+passInput.addEventListener('input',()=>{
+ const p=passInput.value;
+ const checks=[
+  [p.length>=12,'At least 12 characters'],
+  [/[a-z]/.test(p)&&/[A-Z]/.test(p),'Mix of uppercase and lowercase letters'],
+  [/[0-9]/.test(p),'Contains a number'],
+  [/[^a-zA-Z0-9]/.test(p),'Contains a symbol'],
+  [!/(1234|password|qwerty|admin)/i.test(p),'Avoids common password patterns']
+ ];
+ let score=0;
+ if(p.length>=8)score+=15;
+ if(p.length>=12)score+=15;
+ if(p.length>=16)score+=10;
+ if(/[a-z]/.test(p))score+=10;
+ if(/[A-Z]/.test(p))score+=10;
+ if(/[0-9]/.test(p))score+=10;
+ if(/[^a-zA-Z0-9]/.test(p))score+=15;
+ if(!/(1234|password|qwerty|admin)/i.test(p))score+=15;
+ if(!p)score=0;
+ score=Math.min(100,score);
+ document.getElementById('passScore').textContent=score+'%';
+ document.getElementById('passBar').style.width=score+'%';
+ document.getElementById('passStatus').textContent=!p?'Waiting for input...':score>=80?'Strong educational score':score>=50?'Moderate educational score':'Needs improvement';
+ document.getElementById('passChecklist').innerHTML=checks.map(([ok,label])=>
+ `${ok?'✅':'❌'} ${label}`).join('<br>');
+ let tips=[];
+ if(p.length<16)tips.push('Try using a longer passphrase.');
+ if(!/[A-Z]/.test(p)||!/[a-z]/.test(p))tips.push('Use a mixture of uppercase and lowercase letters.');
+ if(!/[0-9]/.test(p))tips.push('Consider including numbers.');
+ if(!/[^a-zA-Z0-9]/.test(p))tips.push('Consider adding symbols.');
+ if(/(1234|password|qwerty|admin)/i.test(p))tips.push('Avoid common words and predictable patterns.');
+ if(!tips.length)tips.push('Good work on this fictional example. Use a unique password for every account and consider a password manager.');
+ document.getElementById('passTips').innerHTML=tips.map(t=>'• '+t).join('<br>');
+});
+
+// PHISHING DETECTOR
+document.getElementById('sampleMessage').onclick=()=>{
+ document.getElementById('messageInput').value='URGENT! Your account will be closed today. Click here to verify your password immediately and claim your prize!';
+};
+document.getElementById('analyseMessage').onclick=()=>{
+ const m=document.getElementById('messageInput').value.toLowerCase();
+ const signs=[
+  [/urgent|immediately|act now|today|expires/,'Urgent or pressuring language'],
+  [/password|login|verify your account|bank details/,'Request for sensitive information'],
+  [/click here|tap here|claim your prize|open this link/,'Encouragement to click a link'],
+  [/winner|prize|free money|you have won/,'Unexpected prize or reward'],
+  [/suspended|closed|locked|blocked/,'Threat of account problems']
+ ];
+ const found=signs.filter(([regex])=>regex.test(m));
+ const result=document.getElementById('phishResult');
+ if(!m.trim()){result.textContent='Please enter a sample message first.';return;}
+ result.innerHTML=`<strong>${found.length?found.length+' possible warning sign(s) found':'No obvious warning signs detected.'}</strong><br><br>`+
+ (found.length?found.map(s=>'⚠️ '+s[1]).join('<br>'):'Keep checking the sender and context. Some scams do not contain obvious warning words.')+
+ '<br><br>Never follow unexpected links or share passwords or verification codes. Check with the organisation through its official website.';
+};
+
+// NETWORKING MINI QUIZ
+document.getElementById('dnsCheck').onclick=()=>{
+ const a=document.querySelector('input[name="dns"]:checked');
+ document.getElementById('dnsResult').textContent=!a?'Choose an answer first.':a.value==='right'?'✅ Correct! DNS translates domain names into IP addresses.':'❌ Not quite. DNS translates domain names into IP addresses.';
+};
+
+// PYTHON MINI QUIZ
+document.getElementById('pythonCheck').onclick=()=>{
+ const a=document.querySelector('input[name="pythonq"]:checked');
+ document.getElementById('pythonResult').textContent=!a?'Choose an answer first.':a.value==='right'?'✅ Correct! print() displays information.':'❌ Try again. print() displays information.';
+};
+
+// WEBSITE CHECKLIST
+const websiteChecks=[
+ 'The website uses HTTPS.',
+ 'Software and website components are updated.',
+ 'Administrator accounts use strong unique passwords.',
+ 'Two-factor authentication is enabled where available.',
+ 'Backups are made and tested.',
+ 'Sensitive information is handled securely.',
+ 'Access is limited to people who need it.',
+ 'The website has a clear privacy policy.'
+];
+const websiteItems=document.getElementById('websiteItems');
+websiteItems.innerHTML=websiteChecks.map((x,i)=>
+ `<label class="option"><input type="checkbox" class="webcheck" data-index="${i}">${x}</label>`).join('');
+websiteItems.addEventListener('change',()=>{
+ const checks=[...document.querySelectorAll('.webcheck')];
+ const done=checks.filter(c=>c.checked).length;
+ const percent=Math.round(done/checks.length*100);
+ document.getElementById('websitePercent').textContent=percent+'%';
+ document.getElementById('websiteBar').style.width=percent+'%';
+});
+
+// CYBER QUIZ
+const quizQuestions=[
+ ['What does phishing try to do?',['Improve your internet speed','Trick people into sharing information','Repair a computer'],1],
+ ['What does DNS translate?',['Domain names into IP addresses','Pictures into videos','Passwords into usernames'],0],
+ ['What is two-factor authentication?',['Using two usernames','Turning off your firewall','An extra sign-in verification step'],2],
+ ['What is malware?',['A web browser','Harmful software','A computer keyboard'],1],
+ ['What is a firewall used for?',['Controlling network traffic','Charging a laptop','Printing documents'],0],
+ ['Why should you use unique passwords?',['To make typing harder','To stop one leaked password affecting every account','To make your screen faster'],1],
+ ['What should you do with a suspicious link?',['Click it quickly','Send it to everyone','Avoid it and verify the sender independently'],2],
+ ['What is an IP address?',['An internet routing identifier','A type of password','A computer game'],0]
+];
+
+function renderQuiz(){
+ document.getElementById('questions').innerHTML=quizQuestions.map((q,i)=>
+ `<div class="lesson"><h3>${i+1}. ${q[0]}</h3>`+
+ q[1].map((option,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}">${option}</label>`).join('')+
+ '</div>').join('');
+}
+renderQuiz();
+
+document.getElementById('submitQuiz').onclick=()=>{
+ let score=0,answered=0;
+ quizQuestions.forEach((q,i)=>{
+  const a=document.querySelector(`input[name="q${i}"]:checked`);
+  if(a){answered++;if(Number(a.value)===q[2])score++;}
+ });
+ if(answered!==quizQuestions.length){
+  alert('Please answer all the questions first.');
+  return;
+ }
+ const percent=Math.round(score/quizQuestions.length*100);
+ data.points+=score*10;
+ data.best=Math.max(data.best,percent);
+ save();
+ document.getElementById('quizScore').textContent=percent+'%';
+ document.getElementById('quizFeedback').textContent=
+ `You scored ${score} out of ${quizQuestions.length} and earned ${score*10} points!`;
+ document.getElementById('quizArea').classList.add('hidden');
+ document.getElementById('quizResult').classList.remove('hidden');
+};
+
+document.getElementById('retryQuiz').onclick=()=>{
+ renderQuiz();
+ document.getElementById('quizArea').classList.remove('hidden');
+ document.getElementById('quizResult').classList.add('hidden');
+};
+
+document.getElementById('resetProgress').onclick=()=>{
+ if(confirm('Are you sure you want to reset your CYBERLAB progress?')){
+  data={points:0,best:0,lessons:[]};
+  save();
+  updateProgress();
+ }
+};
+</script>
+</body>
+</html>
